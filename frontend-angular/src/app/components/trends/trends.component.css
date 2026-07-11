@@ -1,0 +1,8 @@
+/* Trends component CSS */
+span.fs-1, span.fs-2, span.fs-4, span.fs-6 {
+  transition: transform 0.2s;
+  cursor: default;
+}
+span.fs-1:hover, span.fs-2:hover, span.fs-4:hover {
+  transform: scale(1.1);
+}

@@ -1,0 +1,66 @@
+# ============================================================
+# .gitignore — Projet IA + BI : Analyse Réseaux Sociaux
+# ============================================================
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# --- Environnements virtuels ---
+.venv/
+venv/
+env/
+ENV/
+
+# --- Jupyter Notebooks ---
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# --- Modèles ML (gros fichiers) ---
+ia/models/*.pkl
+ia/models/*.joblib
+ia/models/*.h5
+ia/models/*.bin
+
+# --- Données brutes lourdes ---
+data/raw/sentiment140.csv
+data/raw/training.1600000.processed.noemoticon.csv
+
+# --- Logs ---
+*.log
+ia/training.log
+
+# --- IDEs ---
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# --- Variables d'environnement ---
+.env
+.env.local
+.env.production
+
+# --- Power BI (fichiers temporaires) ---
+bi/dashboard/*.bim.tmp
+bi/dashboard/~*.pbix
+
+# --- Rapports temporaires ---
+bi/reports/~*
+
+# --- OS ---
+desktop.ini
+ehthumbs.db
+
+training.1600000.processed.noemoticon.csv
+Social_Media_Sentiment_Analysis_AI_Trends_2026.csv

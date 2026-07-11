@@ -1,0 +1,85 @@
+<div class="container px-4">
+  <div class="row mb-4">
+    <div class="col">
+      <h2 class="fw-bold text-white mb-1">Analyse de l'Engagement</h2>
+      <p class="text-secondary">Performances comparatives des publications sur Twitter, Instagram et Reddit</p>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <!-- Totaux d'engagement -->
+    <div class="col-xl-4 col-md-12">
+      <div class="card p-4 shadow-sm h-100">
+        <h5 class="fw-bold text-white mb-4">Distribution des Interactions</h5>
+        
+        <!-- Likes -->
+        <div class="mb-4">
+          <div class="d-flex justify-content-between mb-1">
+            <span class="text-secondary fw-semibold">Likes (👍)</span>
+            <span class="text-white fw-bold">{{ engagement.likes | number }}</span>
+          </div>
+          <div class="progress bg-dark" style="height: 10px;">
+            <div class="progress-bar bg-success" style="width: 70%"></div>
+          </div>
+        </div>
+
+        <!-- Comments -->
+        <div class="mb-4">
+          <div class="d-flex justify-content-between mb-1">
+            <span class="text-secondary fw-semibold">Comments (💬)</span>
+            <span class="text-white fw-bold">{{ engagement.comments | number }}</span>
+          </div>
+          <div class="progress bg-dark" style="height: 10px;">
+            <div class="progress-bar bg-warning" style="width: 20%"></div>
+          </div>
+        </div>
+
+        <!-- Shares -->
+        <div class="mb-4">
+          <div class="d-flex justify-content-between mb-1">
+            <span class="text-secondary fw-semibold">Shares (🔗)</span>
+            <span class="text-white fw-bold">{{ engagement.shares | number }}</span>
+          </div>
+          <div class="progress bg-dark" style="height: 10px;">
+            <div class="progress-bar bg-info" style="width: 10%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Comparaison des plateformes -->
+    <div class="col-xl-8 col-md-12">
+      <div class="card p-4 shadow-sm h-100">
+        <h5 class="fw-bold text-white mb-4">Performances par Plateforme</h5>
+        <div class="row g-3">
+          <div class="col-md-4" *ngFor="let plat of platformsData">
+            <div class="bg-dark p-3 border border-secondary rounded">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="fs-5 fw-bold text-white">{{ plat.name }}</span>
+                <span class="badge bg-secondary">Active</span>
+              </div>
+              <div class="mb-2">
+                <small class="text-secondary d-block">Engagement Score</small>
+                <strong class="text-info fs-4">{{ plat.score }} / 100</strong>
+              </div>
+              <div class="border-top border-secondary pt-2 mt-2">
+                <div class="d-flex justify-content-between text-secondary small">
+                  <span>Likes:</span>
+                  <span class="text-white">{{ plat.likes | number }}</span>
+                </div>
+                <div class="d-flex justify-content-between text-secondary small">
+                  <span>Comments:</span>
+                  <span class="text-white">{{ plat.comments | number }}</span>
+                </div>
+                <div class="d-flex justify-content-between text-secondary small">
+                  <span>Shares:</span>
+                  <span class="text-white">{{ plat.shares | number }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

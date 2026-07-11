@@ -1,0 +1,90 @@
+<div class="container px-4">
+  <div class="row mb-4">
+    <div class="col">
+      <h2 class="fw-bold text-white mb-1">Analyse des Tendances & Émotions</h2>
+      <p class="text-secondary">Visualisation des hashtags viraux et du climat émotionnel extrait par l'IA</p>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <!-- Hashtags Populaires Table -->
+    <div class="col-lg-6">
+      <div class="card p-4 shadow-sm">
+        <h5 class="fw-bold text-white mb-3">Hashtags Populaires</h5>
+        <div class="table-responsive">
+          <table class="table table-dark table-hover table-borderless">
+            <thead>
+              <tr class="border-bottom border-secondary text-secondary">
+                <th scope="col">Hashtag</th>
+                <th scope="col" class="text-end">Volume d'Apparition</th>
+                <th scope="col" class="text-end">Tendance</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let h of hashtags; let idx = index">
+                <td class="fw-semibold text-info">#{{ h.hashtag }}</td>
+                <td class="text-end text-white">{{ h.count | number }}</td>
+                <td class="text-end">
+                  <span class="badge bg-success" *ngIf="idx < 3">🔥 Top {{ idx + 1 }}</span>
+                  <span class="badge bg-secondary" *ngIf="idx >= 3">Stable</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Nuage de Mots / Émotions -->
+    <div class="col-lg-6">
+      <div class="card p-4 shadow-sm mb-4">
+        <h5 class="fw-bold text-white mb-3">Nuage de Mots-Clés</h5>
+        <div class="d-flex flex-wrap gap-2 p-4 justify-content-center align-items-center bg-dark border border-secondary rounded" style="min-height: 200px;">
+          <span *ngFor="let h of hashtags; let idx = index" 
+                [ngClass]="{
+                  'fs-1 fw-bold text-info': idx === 0,
+                  'fs-2 fw-semibold text-success': idx === 1 || idx === 2,
+                  'fs-4 text-warning': idx >= 3 && idx <= 5,
+                  'fs-6 text-secondary': idx > 5
+                }">
+            #{{ h.hashtag }}
+          </span>
+        </div>
+      </div>
+
+      <div class="card p-4 shadow-sm">
+        <h5 class="fw-bold text-white mb-3">Profil Émotionnel (% Global)</h5>
+        <div class="row g-3">
+          <div class="col-6">
+            <div class="bg-dark p-3 border border-secondary rounded text-center">
+              <span class="fs-3">😊</span>
+              <h5 class="fw-bold text-white mt-1">{{ emotions.happy }}%</h5>
+              <span class="text-secondary small">Joie / Confiance</span>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="bg-dark p-3 border border-secondary rounded text-center">
+              <span class="fs-3">😠</span>
+              <h5 class="fw-bold text-white mt-1">{{ emotions.angry }}%</h5>
+              <span class="text-secondary small">Colère / Dégoût</span>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="bg-dark p-3 border border-secondary rounded text-center">
+              <span class="fs-3">😢</span>
+              <h5 class="fw-bold text-white mt-1">{{ emotions.sad }}%</h5>
+              <span class="text-secondary small">Tristesse</span>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="bg-dark p-3 border border-secondary rounded text-center">
+              <span class="fs-3">😐</span>
+              <h5 class="fw-bold text-white mt-1">{{ emotions.neutral }}%</h5>
+              <span class="text-secondary small">Neutre / Autre</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

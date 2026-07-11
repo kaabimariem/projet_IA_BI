@@ -1,0 +1,5 @@
+/* Style pour s'assurer que les graphes s'adaptent */
+.chart-container {
+  width: 100%;
+  height: 100%;
+}

@@ -1,0 +1,72 @@
+<div class="container-fluid px-4">
+  <div class="row mb-4">
+    <div class="col">
+      <h2 class="fw-bold text-white mb-1">Vue d'Ensemble</h2>
+      <p class="text-secondary">Statistiques globales et résumé analytique du projet d'analyse des réseaux sociaux</p>
+    </div>
+  </div>
+
+  <!-- Cartes KPI -->
+  <div class="row row-cols-1 row-cols-md-2 row-cols-xl-5 g-3 mb-4">
+    <div class="col">
+      <div class="card p-3 shadow-sm h-100">
+        <span class="text-secondary text-uppercase fw-semibold small">Total Publications</span>
+        <h3 class="fw-bold text-white mt-2">{{ engagement.total_posts | number }}</h3>
+        <span class="text-info small">Posts analysés</span>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card p-3 shadow-sm h-100">
+        <span class="text-secondary text-uppercase fw-semibold small">Total Likes</span>
+        <h3 class="fw-bold text-white mt-2">{{ engagement.likes | number }}</h3>
+        <span class="text-success small">👍 Interactions</span>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card p-3 shadow-sm h-100">
+        <span class="text-secondary text-uppercase fw-semibold small">Commentaires</span>
+        <h3 class="fw-bold text-white mt-2">{{ engagement.comments | number }}</h3>
+        <span class="text-warning small">💬 Discussions</span>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card p-3 shadow-sm h-100">
+        <span class="text-secondary text-uppercase fw-semibold small">Engagement Moyen</span>
+        <h3 class="fw-bold text-white mt-2">{{ engagement.average_engagement }} / 100</h3>
+        <span class="text-info small">Performance globale</span>
+      </div>
+    </div>
+    <div class="col">
+      <div class="col">
+        <div class="card p-3 shadow-sm h-100">
+          <span class="text-secondary text-uppercase fw-semibold small">Sentiment Dominant</span>
+          <h3 class="fw-bold text-white mt-2" 
+              [ngClass]="{'text-success': dominantSentiment === 'Positif', 'text-danger': dominantSentiment === 'Négatif', 'text-warning': dominantSentiment === 'Neutre'}">
+            {{ dominantSentiment }}
+          </h3>
+          <span class="text-secondary small">NLP model results</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Graphiques -->
+  <div class="row g-4">
+    <div class="col-lg-4">
+      <div class="card p-3 h-100">
+        <h5 class="fw-bold text-white mb-4">Analyse des Sentiments</h5>
+        <div class="chart-container d-flex justify-content-center align-items-center" style="position: relative; height: 260px;">
+          <canvas #pieCanvas></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-8">
+      <div class="card p-3 h-100">
+        <h5 class="fw-bold text-white mb-4">Hashtags Populaires (Top)</h5>
+        <div class="chart-container" style="position: relative; height: 260px;">
+          <canvas #barCanvas></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

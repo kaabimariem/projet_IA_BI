@@ -1,0 +1,8 @@
+/* Engagement component CSS */
+.bg-dark {
+  transition: transform 0.2s ease-in-out;
+}
+.bg-dark:hover {
+  transform: translateY(-5px);
+  border-color: #58a6ff !important;
+}

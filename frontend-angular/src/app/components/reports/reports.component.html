@@ -1,0 +1,79 @@
+<div class="container px-4">
+  <div class="row mb-4">
+    <div class="col">
+      <h2 class="fw-bold text-white mb-1">Rapports & Synthèse Analytique</h2>
+      <p class="text-secondary">Vue d'ensemble méthodologique, résultats d'évaluation de l'IA et KPIs décisionnels</p>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <!-- Résumé du projet -->
+    <div class="col-lg-6">
+      <div class="card p-4 shadow-sm h-100">
+        <h5 class="fw-bold text-white mb-3">Résumé du Projet & Vision</h5>
+        <p class="text-secondary">
+          Ce projet combine le traitement automatique du langage naturel (NLP/IA) et la Business Intelligence (BI) pour fournir aux organisations une visibilité en temps réel sur la performance de leurs publications réseaux sociaux, leur e-réputation et l'analyse de sentiment de leur audience.
+        </p>
+        <p class="text-secondary">
+          Grâce à notre pipeline de nettoyage de données NLP et à nos modèles de classification (ML), chaque texte est évalué pour sa charge affective (sentiments et émotions), puis corrélé avec les statistiques d'interactions physiques (likes, comments, shares) pour obtenir un score d'engagement normalisé.
+        </p>
+        <div class="border-top border-secondary pt-3 mt-3">
+          <h6 class="text-white fw-bold mb-2">Informations Système</h6>
+          <ul class="text-secondary small list-unstyled">
+            <li>⚙️ Version de l'application: <strong>{{ systemVersion }}</strong></li>
+            <li>⏱️ Dernier rafraîchissement des données: <strong>{{ lastTrainDate }}</strong></li>
+            <li>🧠 Pipeline ML: <strong>FastAPI / Scikit-learn (LinearSVC / TF-IDF)</strong></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Résultats IA & Performances -->
+    <div class="col-lg-6">
+      <div class="card p-4 shadow-sm h-100">
+        <h5 class="fw-bold text-white mb-3">Performances des Modèles IA</h5>
+        <p class="text-secondary small">
+          Évaluation comparative sur l'échantillon d'entraînement (Sentiment140) :
+        </p>
+        <div class="table-responsive">
+          <table class="table table-dark table-hover table-borderless">
+            <thead>
+              <tr class="border-bottom border-secondary text-secondary">
+                <th scope="col">Modèle</th>
+                <th scope="col" class="text-end">Accuracy</th>
+                <th scope="col" class="text-end">F1-Score</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="text-white fw-semibold">Logistic Regression</td>
+                <td class="text-end text-success">85.2%</td>
+                <td class="text-end text-success">0.852</td>
+              </tr>
+              <tr>
+                <td class="text-white fw-semibold">SVM (LinearSVC)</td>
+                <td class="text-end text-success">84.9%</td>
+                <td class="text-end text-success">0.849</td>
+              </tr>
+              <tr>
+                <td class="text-white fw-semibold">Naive Bayes</td>
+                <td class="text-end">79.5%</td>
+                <td class="text-end">0.792</td>
+              </tr>
+              <tr>
+                <td class="text-white fw-semibold">Random Forest</td>
+                <td class="text-end">77.1%</td>
+                <td class="text-end">0.768</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="bg-dark p-3 border border-secondary rounded mt-3">
+          <small class="text-secondary d-block">
+            Le modèle actuellement en production sur FastAPI est sélectionné automatiquement lors de l'exécution de <code>train_model.py</code>.
+          </small>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

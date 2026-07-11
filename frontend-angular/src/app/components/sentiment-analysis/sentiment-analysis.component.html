@@ -1,0 +1,79 @@
+<div class="container px-4">
+  <div class="row mb-4">
+    <div class="col">
+      <h2 class="fw-bold text-white mb-1">Analyse des Sentiments en Direct</h2>
+      <p class="text-secondary">Saisissez une publication pour prédire son sentiment grâce au modèle NLP / Machine Learning</p>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <!-- Formulaire d'analyse -->
+    <div class="col-lg-7">
+      <div class="card p-4 shadow-sm">
+        <h5 class="fw-bold text-white mb-3">Nouvelle Publication</h5>
+        <div class="mb-3">
+          <textarea class="form-control bg-dark text-white border-secondary" rows="6" 
+                    placeholder="Saisissez votre publication ici (ex: I love this new application, it is absolutely amazing!)..."
+                    [(ngModel)]="inputText" [disabled]="loading"></textarea>
+        </div>
+        <button class="btn btn-info w-100 fw-semibold text-white py-2" (click)="analyze()" 
+                [disabled]="loading || !inputText.trim()">
+          <span *ngIf="!loading">🔮 Prédire le sentiment</span>
+          <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+          <span *ngIf="loading">Analyse en cours...</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Résultats de prédiction -->
+    <div class="col-lg-5">
+      <!-- État d'attente -->
+      <div class="card p-4 h-100 d-flex flex-column justify-content-center align-items-center text-center shadow-sm" *ngIf="!result && !loading && !error">
+        <span class="fs-1 text-secondary mb-3">💬</span>
+        <h5 class="text-white fw-bold">En attente d'analyse</h5>
+        <p class="text-secondary small px-3">Entrez du texte à gauche et cliquez sur "Prédire le sentiment" pour voir le score de l'IA.</p>
+      </div>
+
+      <!-- Spinner pendant le chargement -->
+      <div class="card p-4 h-100 d-flex flex-column justify-content-center align-items-center text-center shadow-sm" *ngIf="loading">
+        <div class="spinner-grow text-info mb-3" style="width: 3rem; height: 3rem;"></div>
+        <h5 class="text-white fw-bold">Traitement NLP</h5>
+        <p class="text-secondary small">Nettoyage, tokenisation, lemmatisation, vectorisation TF-IDF et calcul du modèle ML...</p>
+      </div>
+
+      <!-- Erreur -->
+      <div class="card p-4 h-100 border-danger d-flex flex-column justify-content-center align-items-center text-center shadow-sm" *ngIf="error">
+        <span class="fs-1 text-danger mb-3">⚠️</span>
+        <h5 class="text-danger fw-bold">Une erreur est survenue</h5>
+        <p class="text-secondary small">{{ error }}</p>
+      </div>
+
+      <!-- Affichage du Résultat -->
+      <div class="card p-4 h-100 shadow-sm border-info" *ngIf="result && !loading">
+        <h5 class="fw-bold text-white mb-4">Résultat de la Prédiction</h5>
+        
+        <!-- Sentiment Badge -->
+        <div class="text-center py-4 mb-4 rounded bg-dark border border-secondary">
+          <span class="fs-1 d-block mb-2">
+            {{ result.sentiment === 'positive' ? '😊' : (result.sentiment === 'negative' ? '😞' : '😐') }}
+          </span>
+          <h3 class="fw-bold text-uppercase mt-2" 
+              [ngClass]="{'text-success': result.sentiment === 'positive', 'text-danger': result.sentiment === 'negative', 'text-warning': result.sentiment === 'neutral'}">
+            {{ result.sentiment === 'positive' ? 'Positif' : (result.sentiment === 'negative' ? 'Négatif' : 'Neutre') }}
+          </h3>
+        </div>
+
+        <!-- Jauge de confiance -->
+        <h6 class="text-white mb-2">Score de Confiance</h6>
+        <div class="progress bg-dark border border-secondary mb-2" style="height: 25px;">
+          <div class="progress-bar progress-bar-striped progress-bar-animated fw-bold text-white" 
+               [ngClass]="{'bg-success': result.sentiment === 'positive', 'bg-danger': result.sentiment === 'negative', 'bg-warning': result.sentiment === 'neutral'}"
+               role="progressbar" [style.width.%]="result.confidence * 100">
+            {{ result.confidence * 100 }}%
+          </div>
+        </div>
+        <p class="text-secondary small text-end">Confiance calculée par le modèle de classification ML.</p>
+      </div>
+    </div>
+  </div>
+</div>
