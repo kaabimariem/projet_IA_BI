@@ -2199,3 +2199,8 @@ PUB_002197,2025-04-05,Twitter,jgagwoun,I’m confused about the announcement.,#n
 PUB_002198,2024-10-05,YouTube,ubafeuzh,"Not bad, but could be better.",#trending,Negatif,0.9,fear,9039,464,1002,94545,31.25,Sports
 PUB_002199,2024-06-18,Reddit,zahccrkp,I’m confused about the announcement.,#trending,Positif,0.91,fear,10588,1576,2133,142970,51.11,Finance
 PUB_002200,2024-09-12,YouTube,tolbdysn,This is absolutely amazing!,#news,Neutre,0.19,angry,1979,2602,1038,50571,23.83,Finance
+PUB_002201,2026-07-11,Web App,web_user_4712,"J'adore cette nouvelle application, elle est rapide et facile à utiliser !",#liveTest,Neutre,0.5,neutral,272,54,49,3000,22.59,Web Testing
+PUB_002202,2026-07-12,Direct Input,web_user_4959,"I love this new app, it's fast and easy to use!",#liveTest,Positif,0.75,neutral,330,60,80,3760,29.47,Web Testing
+PUB_002203,2026-07-12,Demo,web_user_7253,"The customer service is catastrophic, I am very disappointed.",#liveTest,Neutre,0.5,neutral,102,132,8,2904,31.98,Web Testing
+PUB_002204,2026-07-12,Direct Input,web_user_7025,"La livraison a pris beaucoup trop de temps, mauvaise expérience.",#liveTest,Neutre,0.5,neutral,215,122,36,2238,22.07,Web Testing
+PUB_002205,2026-07-12,Demo,web_user_4642,"The delivery took far too long, bad experience.",#liveTest,Negatif,0.75,neutral,156,75,3,3510,17.69,Web Testing
