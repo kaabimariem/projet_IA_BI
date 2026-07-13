@@ -40,7 +40,6 @@ def download_nltk_resources():
     logger.info("✅ Ressources NLTK téléchargées")
 
 
-# Initialisation des outils NLP
 download_nltk_resources()
 stemmer = SnowballStemmer("english")
 lemmatizer = WordNetLemmatizer()

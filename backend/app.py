@@ -1,4 +1,5 @@
 import os
+import re
 import sys
 import logging
 import pandas as pd
@@ -8,7 +9,6 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
-# Configuration du logging
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
 logger = logging.getLogger(__name__)
 
@@ -37,7 +37,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Chargement du modèle IA et du vectoriseur
 model = None
 vectorizer = None
 
@@ -59,7 +58,7 @@ class PredictResponse(BaseModel):
     sentiment: str
     confidence: float
 
-# Fonction utilitaire pour lire le dataset BI
+
 def load_dataset() -> pd.DataFrame:
     if not os.path.exists(BI_DATA_PATH):
         raise HTTPException(
@@ -67,7 +66,6 @@ def load_dataset() -> pd.DataFrame:
             detail=f"Le fichier de données BI ({BI_DATA_PATH}) est introuvable. Veuillez exécuter le script de génération."
         )
     try:
-        # Lire avec encodage UTF-8
         df = pd.read_csv(BI_DATA_PATH, encoding="utf-8-sig")
         return df
     except Exception as e:
@@ -96,14 +94,11 @@ def read_root():
 def get_sentiments():
     df = load_dataset()
     if "sentiment_prediction" not in df.columns:
-        # Fallback si colonne absente
         return {"positive": 33.3, "negative": 33.3, "neutral": 33.4}
     
-    # Remplacer les valeurs françaises par les formats attendus
     counts = df["sentiment_prediction"].value_counts().to_dict()
     total = len(df)
     
-    # Normalisation
     pos = counts.get("Positif", counts.get("positive", 0))
     neg = counts.get("Negatif", counts.get("Négatif", counts.get("negative", 0)))
     neu = counts.get("Neutre", counts.get("neutral", 0))
@@ -136,7 +131,6 @@ def get_hashtags():
     if "hashtag" not in df.columns:
         return []
     
-    # Nettoyer et filtrer les hashtags
     top_hashtags = df["hashtag"].value_counts().head(10)
     return [{"hashtag": tag.replace("#", ""), "count": int(count)} for tag, count in top_hashtags.items()]
 
@@ -157,6 +151,32 @@ def get_engagement():
         "average_engagement": round(avg_engagement, 2)
     }
 
+
+@app.get("/api/engagement/platforms")
+def get_engagement_platforms():
+    df = load_dataset()
+    if "platform" not in df.columns:
+        return []
+
+    grouped = df.groupby("platform", dropna=True).agg(
+        likes=("likes", "sum") if "likes" in df.columns else ("platform", "size"),
+        comments=("comments", "sum") if "comments" in df.columns else ("platform", "size"),
+        shares=("shares", "sum") if "shares" in df.columns else ("platform", "size"),
+        engagement_score=("engagement_score", "mean") if "engagement_score" in df.columns else ("platform", "size")
+    ).reset_index()
+
+    results = []
+    for _, row in grouped.iterrows():
+        results.append({
+            "name": row["platform"],
+            "likes": int(row["likes"]) if pd.notna(row["likes"]) else 0,
+            "comments": int(row["comments"]) if pd.notna(row["comments"]) else 0,
+            "shares": int(row["shares"]) if pd.notna(row["shares"]) else 0,
+            "score": round(float(row["engagement_score"]), 1) if pd.notna(row["engagement_score"]) else 0.0,
+        })
+
+    return sorted(results, key=lambda item: item["score"], reverse=True)
+
 @app.post("/api/predict", response_model=PredictResponse)
 def predict_sentiment(req: PredictRequest):
     if not req.text.strip():
@@ -168,9 +188,12 @@ def predict_sentiment(req: PredictRequest):
             # Importation dynamique du preprocess_text pour éviter des dépendances NLTK manquantes au démarrage
             from preprocessing import preprocess_text
             cleaned_text = preprocess_text(req.text)
+            if not cleaned_text:
+                return {"sentiment": "neutral", "confidence": 0.5}
+
             features = vectorizer.transform([cleaned_text])
             pred_id = int(model.predict(features)[0])
-            
+
             # Calculer la confiance (predict_proba ou decision_function)
             confidence = 0.90
             if hasattr(model, "predict_proba"):
@@ -179,15 +202,16 @@ def predict_sentiment(req: PredictRequest):
             elif hasattr(model, "decision_function"):
                 dec = model.decision_function(features)[0]
                 confidence = float(1 / (1 + np.exp(-abs(dec))))
-            
+
             sentiment = "positive" if pred_id == 1 else "negative"
+            logger.info("Prédiction ML : %s (conf=%.2f)", sentiment, confidence)
             return {"sentiment": sentiment, "confidence": round(confidence, 2)}
         except Exception as e:
             logger.error(f"Erreur prédiction modèle: {e}")
-            # Fallback lexical si échec
             res = predict_lexical(req.text)
+            logger.warning("Fallback lexical : %s (conf=%.2f)", res["sentiment"], res["confidence"])
             return PredictResponse(sentiment=res["sentiment"], confidence=res["confidence"])
     else:
-        # Fallback lexical
         res = predict_lexical(req.text)
+        logger.warning("Modèle IA absent — fallback lexical : %s", res["sentiment"])
         return PredictResponse(sentiment=res["sentiment"], confidence=res["confidence"])

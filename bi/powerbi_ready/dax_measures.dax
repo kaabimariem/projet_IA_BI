@@ -1,0 +1,27 @@
+﻿Total Incidents = COUNTROWS('incidents_table')
+
+Critical Incidents % =
+DIVIDE(
+    CALCULATE(
+        COUNTROWS('incidents_table'),
+        'incidents_table'[severity_level] = "Critical"
+    ),
+    [Total Incidents],
+    0
+)
+
+Average Resolution Time = AVERAGE('infrastructure_metrics_table'[resolution_time_minutes])
+
+Average Response Time = AVERAGE('infrastructure_metrics_table'[response_time_minutes])
+
+SLA Compliance =
+DIVIDE(
+    CALCULATE(
+        COUNTROWS('infrastructure_metrics_table'),
+        'infrastructure_metrics_table'[sla_status] = "Met"
+    ),
+    COUNTROWS('infrastructure_metrics_table'),
+    0
+)
+
+Infrastructure Health Score = AVERAGE('infrastructure_metrics_table'[health_score])

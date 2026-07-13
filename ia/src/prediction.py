@@ -1,21 +1,3 @@
-"""
-prediction.py
-=============
-Script de prédiction de sentiment pour de nouvelles publications.
-
-Utilisation :
-    # Mode interactif (CLI)
-    python ia/src/prediction.py
-
-    # Mode script
-    from ia.src.prediction import SentimentPredictor
-    predictor = SentimentPredictor()
-    result = predictor.predict("I love this product!")
-    print(result)
-
-Le modèle doit avoir été entraîné préalablement avec train_model.py.
-"""
-
 import os
 import sys
 import logging
@@ -44,23 +26,10 @@ SENTIMENT_COLORS = {0: '🔴', 1: '🟢'}
 
 
 class SentimentPredictor:
-    """
-    Classe pour prédire le sentiment d'une publication.
 
-    Exemple :
-        predictor = SentimentPredictor()
-        result = predictor.predict("This is amazing!")
-        print(result['sentiment_label'])  # → Positif
-    """
 
     def __init__(self, model_path: str = MODEL_PATH, vectorizer_path: str = VECTORIZER_PATH):
-        """
-        Charge le modèle et le vectoriseur depuis le disque.
-
-        Args:
-            model_path: Chemin vers le modèle .pkl
-            vectorizer_path: Chemin vers le vectoriseur TF-IDF .pkl
-        """
+      
         if not os.path.exists(model_path):
             raise FileNotFoundError(
                 f"❌ Modèle non trouvé : {model_path}\n"

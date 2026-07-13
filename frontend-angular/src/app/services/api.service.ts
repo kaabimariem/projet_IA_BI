@@ -1,13 +1,13 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { SentimentData, EmotionData, HashtagData, EngagementData, PredictResponse } from '../models/social-media.model';
+import { SentimentData, EmotionData, HashtagData, EngagementData, PlatformEngagementData, PredictResponse } from '../models/social-media.model';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ApiService {
-  private apiUrl = 'http://localhost:8000/api';
+  private apiUrl = 'http://localhost:8001/api';
 
   constructor(private http: HttpClient) {}
 
@@ -25,6 +25,10 @@ export class ApiService {
 
   getEngagement(): Observable<EngagementData> {
     return this.http.get<EngagementData>(`${this.apiUrl}/engagement`);
+  }
+
+  getEngagementPlatforms(): Observable<PlatformEngagementData[]> {
+    return this.http.get<PlatformEngagementData[]>(`${this.apiUrl}/engagement/platforms`);
   }
 
   predictSentiment(text: string): Observable<PredictResponse> {

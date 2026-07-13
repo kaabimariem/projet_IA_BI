@@ -24,6 +24,14 @@ export interface EngagementData {
   average_engagement: number;
 }
 
+export interface PlatformEngagementData {
+  name: string;
+  likes: number;
+  comments: number;
+  shares: number;
+  score: number;
+}
+
 export interface PredictResponse {
   sentiment: string;
   confidence: number;

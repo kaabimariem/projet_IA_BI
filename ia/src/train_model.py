@@ -1,20 +1,3 @@
-"""
-train_model.py
-==============
-Entraînement et comparaison de modèles de Machine Learning pour l'analyse des sentiments.
-
-Modèles entraînés :
-- Logistic Regression
-- Naive Bayes (Multinomial)
-- Random Forest
-- SVM (Support Vector Machine)
-
-Métriques d'évaluation :
-- Accuracy, Precision, Recall, F1-score
-- Matrice de confusion
-
-Le meilleur modèle est sauvegardé dans : ia/models/sentiment_model.pkl
-"""
 
 import os
 import sys
@@ -39,13 +22,11 @@ from sklearn.metrics import (
     f1_score, classification_report, confusion_matrix
 )
 
-# Ajouter le chemin du module src
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from preprocessing import preprocess_dataframe, fit_transform_tfidf, transform_tfidf
 
 warnings.filterwarnings('ignore')
 
-# Configuration du logging
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(levelname)s - %(message)s',
@@ -56,9 +37,6 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-# =====================================================================
-# CONFIGURATION
-# =====================================================================
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DATA_PATH = os.path.join(BASE_DIR, 'data', 'raw', 'sentiment140.csv')
 MODEL_PATH = os.path.join(BASE_DIR, 'ia', 'models', 'sentiment_model.pkl')
