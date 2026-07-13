@@ -5,6 +5,8 @@ import logging
 import pandas as pd
 import numpy as np
 import joblib
+import datetime
+import random
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
@@ -70,6 +72,57 @@ def load_dataset() -> pd.DataFrame:
         return df
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Erreur de lecture du dataset: {str(e)}")
+
+def save_prediction_to_dataset(text: str, sentiment: str, confidence: float):
+    """Enregistre la prédiction du frontend à la fin du fichier bi_dataset.csv"""
+    try:
+        if not os.path.exists(BI_DATA_PATH):
+            return
+            
+        sentiment_map = {"positive": "Positif", "negative": "Negatif", "neutral": "Neutre"}
+        mapped_sentiment = sentiment_map.get(sentiment.lower(), "Neutre")
+        date_str = datetime.datetime.now().strftime("%Y-%m-%d")
+        
+        platform = random.choice(["Web App", "Direct Input", "Demo"])
+        user = f"web_user_{random.randint(1000, 9999)}"
+        hashtag = "#liveTest"
+        emotion = "neutral"
+        likes = random.randint(5, 500)
+        comments = random.randint(0, 150)
+        shares = random.randint(0, 80)
+        views = (likes + comments + shares) * random.randint(5, 15)
+        engagement_score = round(random.uniform(5.0, 45.0), 2)
+        topic = "Web Testing"
+        
+        # Obtenir le prochain ID
+        df = load_dataset()
+        next_id_num = len(df) + 1
+        new_id = f"PUB_{str(next_id_num).zfill(6)}"
+        
+        # Créer la ligne
+        new_row = pd.DataFrame([{
+            'id_publication': new_id,
+            'date_publication': date_str,
+            'platform': platform,
+            'user': user,
+            'text': text,
+            'hashtag': hashtag,
+            'sentiment_prediction': mapped_sentiment,
+            'confidence_score': confidence,
+            'emotion': emotion,
+            'likes': likes,
+            'comments': comments,
+            'shares': shares,
+            'views': views,
+            'engagement_score': engagement_score,
+            'topic': topic
+        }])
+        
+        # Ajouter au CSV existant sans les en-têtes
+        new_row.to_csv(BI_DATA_PATH, mode='a', header=False, index=False, encoding="utf-8-sig")
+        logger.info(f"✅ Nouvelle prédiction enregistrée avec succès ({new_id})")
+    except Exception as e:
+        logger.error(f"❌ Erreur lors de l'enregistrement: {e}")
 
 # Fallback lexical si le modèle IA n'est pas disponible
 POSITIVE_WORDS = {'good', 'great', 'excellent', 'amazing', 'wonderful', 'fantastic', 'awesome', 'love', 'best', 'happy', 'joy', 'perfect', 'like'}
@@ -204,7 +257,6 @@ def predict_sentiment(req: PredictRequest):
                 confidence = float(1 / (1 + np.exp(-abs(dec))))
 
             sentiment = "positive" if pred_id == 1 else "negative"
-            logger.info("Prédiction ML : %s (conf=%.2f)", sentiment, confidence)
             return {"sentiment": sentiment, "confidence": round(confidence, 2)}
         except Exception as e:
             logger.error(f"Erreur prédiction modèle: {e}")
@@ -213,5 +265,4 @@ def predict_sentiment(req: PredictRequest):
             return PredictResponse(sentiment=res["sentiment"], confidence=res["confidence"])
     else:
         res = predict_lexical(req.text)
-        logger.warning("Modèle IA absent — fallback lexical : %s", res["sentiment"])
         return PredictResponse(sentiment=res["sentiment"], confidence=res["confidence"])
